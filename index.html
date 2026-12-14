@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <style>
+        body{
+            background-color: lavender;
+            margin: 0;
+            padding: 30px;
+        }
+        .cards{
+            display: flex;
+            gap: 20px;
+        }
+        .card{
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            width: 50%;
+        }
+        #card1{
+            background-color: lightgreen;
+        }
+        #card2{
+            background-color: aqua;
+        }
+        #card3{
+            background-color: crimson;
+        }
+        .block{
+            background-color: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            width: 45%;
+        }
+        .block1{
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        #b1{
+            background-color: blueviolet;
+            width: 315px;
+            margin-top: 30px;
+            padding: 10px 20px;
+            color: white;
+        }
+        input{
+            width: 300px;
+        }
+        .transaction-header{
+            background-color: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .category{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .blocks{
+            display: flex;
+            gap: 30px;
+        }
+        .ba,.bb{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .b2{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: nowrap;
+        }
+        #transactiontable{
+            margin-top: 20px;
+            border-collapse: collapse;
+            border-spacing: 0 8px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 100%;
+            table-layout: fixed;
+        }
+        #transactiontable th,
+        #transactiontable td {
+            padding: 14px 12px;
+            text-align: left;
+        }
+        #transactiontable tr{
+            border-bottom: 1px solid #ddd;
+        }
+        #transactiontable th:nth-child(1),
+        #transactiontable td:nth-child(1){
+            width: 22%;
+        }
+        #transactiontable th:nth-child(2),
+        #transactiontable td:nth-child(2){
+            width: 18%;
+        }
+        #transactiontable th:nth-child(3),
+        #transactiontable td:nth-child(3){
+            width: 18%;
+        }
+        #transactiontable th:nth-child(4),
+        #transactiontable td:nth-child(4){
+            width: 22%;
+        }
+        #transactiontable th:nth-child(5),
+        #transactiontable td:nth-child(5){
+            width: 20%;
+        }
+        p{
+            font-weight: bold;
+            font-size: larger;
+        }
+    </style>
+</head>
+<body>
+    <h1>Expense Tracker</h1>
+    <h5 line>Track your income, control your expenses, build a better you</h5>
+    
+    <div class="cards">
+    <div class="card" id="card1">
+        <h3>Total Balance</h3>
+        <p id="totalbalance">₹0</p>
+    </div>
+    <div class="card" id="card2">
+        <h3>Total Income</h3>
+        <p id="totalincome">₹0</p>
+    </div>
+    <div class="card" id="card3">
+        <h3>Total Expenses</h3>
+        <p id="totalexpenses">₹0</p>
+    </div>
+    </div>
+
+    <div class="blocks">
+        <div class="block">
+            <h2>Add Transaction</h2>
+            <h4>Description</h4>
+            <input type="text" placeholder="Enter description (e.g. Dinner,Salary)">
+            <h4>Amount</h4>
+            <input type="number" placeholder="Enter amount">
+            <div class="block1">
+                <div class="ba">
+                <label>Type</label>
+                <select>
+                <option>Expense</option>
+                <option>Income</option>
+                </select>
+                </div>
+                <div class="bb">
+                <label>Category</label>
+                <select>
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Others</option>
+                </select>
+                </div>
+            </div>
+            <button id="b1">Add Transaction</button>
+            </div>
+            <div class="transaction-header">
+            <div class="category">
+            <h2>Transactions</h2>
+            <select id="categoryfilter">
+                <option value="All">All Categories</option>
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Others</option>
+            </select>
+            </div><br>
+                <div class="b2">
+                <button style="background-color: blueviolet; color: white; font-weight: bold;" class="filterbtn">All</button>
+                <button style="background-color: aquamarine; color: darkolivegreen; font-weight: bold;" class="filterbtn">Income</button>
+                <button style="background-color: rgb(247, 111, 111); color: crimson; font-weight: bold;" class="filterbtn">Expense</button>
+                <button class="filterbtn">Food</button>
+                <button class="filterbtn">Travel</button>
+                <button class="filterbtn">Shopping</button>
+                <button class="filterbtn">Bills</button>
+                <button class="filterbtn">Others</button>
+                </div>
+                <table id="transactiontable">
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+<script>
+        const addbtn=document.getElementById("b1");
+        let transactions=JSON.parse(localStorage.getItem("transactions")) || [];
+        addbtn.addEventListener("click",function(){
+        const description=document.querySelector('input[type="text"]');
+        const descriptionval=description.value;
+        const amount=document.querySelector('input[type="number"]');
+        const amountval=amount.value;
+        const type=document.querySelectorAll('select')[0];
+        const typeval=type.value;
+        const category=document.querySelectorAll('select')[1];
+        const categoryval=category.value;
+        transactions.push({
+            description:descriptionval,
+            amount:Number(amountval),
+            type:typeval,
+            category:categoryval
+        });
+        
+        localStorage.setItem("transactions",JSON.stringify(transactions));
+
+        updatetotals();
+        const table=document.getElementById("transactiontable");
+        const row=table.insertRow();
+        row.dataset.id=transactions.length-1;
+        row.dataset.type=typeval;
+        row.dataset.category=categoryval;
+        const cell1=row.insertCell();
+        cell1.textContent=descriptionval;
+        const cell2=row.insertCell();
+        cell2.textContent=categoryval;
+        const cell3=row.insertCell();
+        cell3.textContent="₹"+amountval;
+        const cell4=row.insertCell();
+        const date=new
+        Date().toLocaleDateString();
+        cell4.textContent=date;
+        const cell5=row.insertCell();
+        const dltbtn=document.createElement("button");
+        dltbtn.textContent="Delete";
+        cell5.appendChild(dltbtn);
+
+        dltbtn.addEventListener("click",function(){
+            const index=Number(row.dataset.id);
+            transactions.splice(index,1);
+            localStorage.setItem("transactions",JSON.stringify(transactions));
+            row.remove();
+            updatetotals();
+        });
+
+    });
+
+        function loadTransactions(){
+            transactions.forEach(function(item){
+                const table=document.getElementById("transactiontable");
+                const row=table.insertRow();
+                const cell1=row.insertCell(0);
+                const cell2=row.insertCell(1);
+                const cell3=row.insertCell(2);
+                const cell4=row.insertCell(3);
+                const cell5=row.insertCell(4);
+
+                cell1.textContent=item.description;
+                cell2.textContent=item.category;
+                cell3.textContent="₹"+item.amount;
+                cell4.textContent=new Date().toLocaleDateString();
+
+                const dltbtn=document.createElement("button");
+                dltbtn.textContent="Delete";
+                cell5.appendChild(dltbtn);
+
+                dltbtn.addEventListener("click",function(){
+                    const index=transactions.indexOf(item);
+                    transactions.splice(index,1);
+
+                    localStorage.setItem("transactions",JSON.stringify(transactions));
+                    row.remove();
+                    updatetotals();
+                });
+            });
+        }
+
+        const totalincome=document.getElementById("totalincome");
+        let income=0;
+
+        let expenses=0;
+        const totalexpenses=document.getElementById("totalexpenses");
+        const totalbalance=document.getElementById("totalbalance");
+
+        function updatetotals(){
+            income=0;
+            expenses=0;
+
+            transactions.forEach(function(item){
+                if(item.type==="Income"){
+                    income+=item.amount;
+                } else if(item.type==="Expense"){
+                    expenses+=item.amount;
+                }
+            });
+            totalincome.textContent="₹"+income;
+            totalexpenses.textContent="₹"+expenses;
+            totalbalance.textContent="₹"+(income-expenses);
+        }
+        loadTransactions();
+        updatetotals();
+
+        function filtertransactions(filterType){
+            const table=document.getElementById("transactiontable");
+            const rows=table.querySelectorAll("tr");
+
+        rows.forEach(function(row,index){
+            if(index===0)
+            return;
+
+            if(filterType==="All" || row.dataset.type===filterType || row.dataset.category===filterType){
+                row.style.display="";
+            }
+            else{
+                row.style.display="none";
+            }
+        });
+    }
+
+     const filterbtns=document.querySelectorAll(".filterbtn");
+        filterbtns.forEach(function(btn){
+            btn.addEventListener("click",function(){
+                filtertransactions(btn.textContent.trim());
+            });
+        });
+
+    const categoryfilter=document.getElementById("categoryfilter");
+    categoryfilter.addEventListener("change",function(){
+        filtertransactions(categoryfilter.value);
+    })
+
+</script>
+</body>
+</html>
