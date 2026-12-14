@@ -122,6 +122,61 @@
             font-weight: bold;
             font-size: larger;
         }
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .blocks {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .blocks > div {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .transaction-header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .b2 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .filterbtn {
+        margin: 0;
+    }
+
+    #transactiontable {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    input, select {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
     </style>
 </head>
 <body>
